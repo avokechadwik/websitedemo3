@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">NovaTech</div>
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="icons">
+      <i class="fas fa-moon" id="themeBtn"></i>
+      <i class="fas fa-bars" id="menuBtn"></i>
+    </div>
+  </header>
+
+  <div class="floating-cart-btn" id="cartToggleBtn">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-badge" id="cartBadge">0</span>
+  </div>
+
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="sidebar-header">
+      <h3>Your Cart</h3>
+      <i class="fas fa-times" id="closeCartBtn"></i>
+    </div>
+    
+    <ul id="cartItems" class="sidebar-cart-list">
+      </ul>
+
+    <div class="sidebar-footer">
+      <div id="totalPrice" class="total-price-text">Total: $0</div>
+      <button id="showCheckoutBtn" class="btn" style="width: 100%; margin-top: 10px;">Proceed to Checkout</button>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Technology Of The Future</h1>
+      <p>Gaming PCs, AI Devices, Smartphones & Smart Homes</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search products...">
+  </section>
+
+  <section class="products-section" id="products">
+    <h2 class="section-title">Our Products</h2>
+    <div class="products-grid" id="productsContainer">
+      
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?q=80&w=600" alt="Gaming Laptop X">
+        <h3>Gaming Laptop X</h3>
+        <p>$1499</p>
+        <button class="add-btn" onclick="addToCart(event, 'Gaming Laptop X', 1499)">Add To Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600" alt="Nova Phone Ultra">
+        <h3>Nova Phone Ultra</h3>
+        <p>$999</p>
+        <button class="add-btn" onclick="addToCart(event, 'Nova Phone Ultra', 999)">Add To Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=600" alt="VR Headset">
+        <h3>VR Headset</h3>
+        <p>$599</p>
+        <button class="add-btn" onclick="addToCart(event, 'VR Headset', 599)">Add To Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?q=80&w=600" alt="Smart AI Speaker">
+        <h3>Smart AI Speaker</h3>
+        <p>$299</p>
+        <button class="add-btn" onclick="addToCart(event, 'Smart AI Speaker', 299)">Add To Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="checkout-section">
+    <form class="checkout-form" id="checkoutForm" style="display: none; max-width: 500px; margin: 30px auto;">
+      <h3>Shipping & Payment Details</h3>
+      
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="custName" placeholder="John Doe" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Shipping Address</label>
+        <input type="text" id="custAddress" placeholder="123 Future St, Tech City" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Card Number</label>
+        <input type="text" id="cardNum" placeholder="1234 5678 9101 1121" required>
+      </div>
+      
+      <div style="display: flex; gap: 15px; width: 100%;">
+        <div class="form-group" style="flex: 1;">
+          <label>Expiry Date</label>
+          <input type="text" placeholder="MM/YY" required>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label>CVV</label>
+          <input type="password" placeholder="123" required>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn" style="background: #22c55e; margin-top: 10px; width: 100%;">Confirm & Pay Now 💳</button>
+    </form>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-box">
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Your Name" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="name@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="How can we help you?" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 NovaTech | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
